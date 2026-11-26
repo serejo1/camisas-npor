@@ -37,13 +37,11 @@ btns(document.getElementById("who"),people.map(function(p){return{v:p[0],l:p[0]+
 btns(document.getElementById("size"),sizes.map(function(s){return{v:s,l:s}}),function(){return size},function(v){size=v});
 var out=document.getElementById("out");
 if(who&&size){var p=people.filter(function(x){return x[0]===who})[0];var m="Camisa NPOR 15 anos: "+p[0]+" "+p[1]+", tamanho "+size;
-out.innerHTML="";var d=document.createElement("div");d.className="msg";d.textContent=m;out.appendChild(d);
+out.innerHTML="";var d=document.createElement("div");d.className="msg";
 var e=document.createElement("button");e.type="button";e.className="copy";e.textContent="Enviar";
 e.onclick=function(){e.disabled=true;e.textContent="Enviando...";var f=new URLSearchParams();f.append("entry.349182487",p[0]+" "+p[1]);f.append("entry.479400605",size);
 fetch("https://docs.google.com/forms/d/e/1FAIpQLSesHpcE3xJbh1M6iBkbHXCiZtoIXW1gdz58ZYn7zOZVxxKuWA/formResponse",{method:"POST",mode:"no-cors",body:f}).then(function(){e.textContent="Enviado! Obrigado."},function(){e.disabled=false;e.textContent="Erro, tente de novo"})};out.appendChild(e);
-var c=document.createElement("button");c.type="button";c.className="copy";c.textContent="Copiar mensagem (alternativa)";
-c.onclick=function(){function ok(){c.textContent="Copiado"}function fb(){var t=document.createElement("textarea");t.value=m;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){c.textContent="Selecione o texto e copie"}document.body.removeChild(t)}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,fb)}else fb()};out.appendChild(c)}
+}
 else out.innerHTML="<p>Escolha o nome e o tamanho para enviar.</p>"}
 var ol=document.getElementById("list");people.forEach(function(p){var li=document.createElement("li");li.innerHTML="<b>"+p[0]+"</b> "+p[1];ol.appendChild(li)});
 render();
