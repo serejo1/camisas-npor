@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camisa NPOR 15 anos: escolha seu tamanho</title>
+<meta property="og:title" content="Camisa NPOR 15 anos"><meta property="og:description" content="Escolha seu nome e seu tamanho.">
+<meta property="og:image" content="camisa.jpg">
+<style>
+:root{--g:#2f4a2a;--bg:#fdfbf8;--ink:#2b2220;--mut:#7a6a66;--line:#e6dfd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+h1{font:600 30px/1.15 Georgia,serif;margin:8px 0 4px}h2{font:600 20px Georgia,serif;margin:28px 0 10px}
+p{color:var(--mut);margin:6px 0}img{width:100%;border-radius:14px;display:block;margin:16px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--ink)}
+button.on{background:#6fa597;border-color:#6fa597;color:#fff}
+.msg{border-left:3px solid var(--line);padding:6px 12px;margin:10px 0;font-weight:600}
+.copy{background:var(--g);color:#fff;border-color:var(--g)}
+ol{padding-left:0;list-style:none;margin:0}li{padding:10px 0;border-bottom:1px solid var(--line)}li b{display:inline-block;min-width:3ch}
+small{color:var(--mut)}
+</style></head><body><main>
+<h1>Camisa NPOR 15 anos</h1>
+<p>Reunião de 15 anos da turma NPOR 2011. Escolha seu nome e seu tamanho e mande a mensagem pronta pro Serejo.</p>
+<img src="camisa.jpg" alt="Camisa verde NPOR 2011 a 2026, 15 anos, com brasão do Exército na manga">
+<small>Imagem de referência. O fornecedor final pode ajustar detalhes do bordado e do brasão.</small>
+<h2>1. Quem é você?</h2><div class="row" id="who"></div>
+<h2>2. Seu tamanho</h2><div class="row" id="size"></div>
+<h2>3. Mande pro Serejo</h2>
+<div id="out"><p>Escolha o nome e o tamanho para gerar a mensagem.</p></div>
+<p><small>Esta página não envia nada sozinha. Copie a mensagem e mande no WhatsApp.</small></p>
+<h2>Na camisa</h2><ol id="list"></ol>
+</main>
+<script>
+var people=[["02","Campos"],["04","Serejo"],["08","Nascimento"],["10","Bastos"],["12","Silveira"],["15","Oliveira"],["16","Itallo"],["17","Hugo"],["24","Sousa"],["27","Garcez"],["28","Padilha"],["31","Conde"],["33","Costa"],["35","Mesquita"],["37","Samir"]];
+var sizes=["P","M","G","GG","XG"],who=null,size=null;
+function btns(el,items,get,set){el.innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.type="button";b.textContent=it.l;b.onclick=function(){set(it.v);render()};b.className=get()===it.v?"on":"";el.appendChild(b)})}
+function render(){
+btns(document.getElementById("who"),people.map(function(p){return{v:p[0],l:p[0]+" "+p[1]}}),function(){return who},function(v){who=v});
+btns(document.getElementById("size"),sizes.map(function(s){return{v:s,l:s}}),function(){return size},function(v){size=v});
+var out=document.getElementById("out");
+if(who&&size){var p=people.filter(function(x){return x[0]===who})[0];var m="Camisa NPOR 15 anos: "+p[0]+" "+p[1]+", tamanho "+size;
+out.innerHTML="";var d=document.createElement("div");d.className="msg";d.textContent=m;out.appendChild(d);
+var c=document.createElement("button");c.type="button";c.className="copy";c.textContent="Copiar mensagem";
+c.onclick=function(){function ok(){c.textContent="Copiado"}function fb(){var t=document.createElement("textarea");t.value=m;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){c.textContent="Selecione o texto e copie"}document.body.removeChild(t)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,fb)}else fb()};out.appendChild(c)}
+else out.innerHTML="<p>Escolha o nome e o tamanho para gerar a mensagem.</p>"}
+var ol=document.getElementById("list");people.forEach(function(p){var li=document.createElement("li");li.innerHTML="<b>"+p[0]+"</b> "+p[1];ol.appendChild(li)});
+render();
+</script></body></html>
